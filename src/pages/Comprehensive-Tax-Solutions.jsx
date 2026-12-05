@@ -237,8 +237,6 @@ function ComprehensiveTaxSolutions() {
                                 <i className="fa-solid fa-receipt"></i>
                             </div>
 
-                            <span className="service-number">04</span>
-
                             <h3>
                                 VAT and Other Indirect Taxes
                             </h3>
@@ -301,8 +299,6 @@ function ComprehensiveTaxSolutions() {
                                 <div className="service-icon">
                                     <i className="fa-solid fa-globe"></i>
                                 </div>
-
-                                <span>01</span>
 
                             </div>
 
@@ -393,7 +389,6 @@ function ComprehensiveTaxSolutions() {
                                     <i className="fa-solid fa-plane"></i>
                                 </div>
 
-                                <span>04</span>
 
                             </div>
 
