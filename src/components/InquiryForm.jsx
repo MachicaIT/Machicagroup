@@ -175,301 +175,284 @@ export default function InquiryForm() {
   // RENDER
   // ========================================
 
-  return (
+  
+return (
     <div className="inquiry-page">
-      {/* LEFT INFORMATION PANEL */}
+        {/* RIGHT REGISTRATION FORM */}
+        <section className="form-panel">
 
-      <section className="intro-panel">
-        <div className="intro-content">
-          <div className="brand">
-            <div className="brand-logo">
-              <img src="/Assets/images/logo/MG.png" alt="Machica Group" />
-            </div>
+            <div className="form-container">
 
-            <div>
-              <strong>Machica Group</strong>
-            </div>
-          </div>
+                <div className="form-heading">
+                    <span className="form-eyebrow">
+                        LET'S GET STARTED
+                    </span>
 
-          <div className="intro-main">
-            <h1>
-              Let's build your
-              <strong>business future.</strong>
-            </h1>
+                    <h2>Register with Us</h2>
 
-            <span>
-              Tell us about your business and what you need. Our team will
-              review your inquiry and get in touch with you to discuss the next
-              steps.
-            </span>
-
-            <div className="benefits">
-              <div className="benefit">
-                <div className="benefit-icon">
-                  <Building2 />
+                    <p>
+                        Complete the registration form to connect with
+                        our team and explore our professional services.
+                    </p>
                 </div>
 
-                <div>
-                  <strong>Business Solutions</strong>
-                  <span>Professional corporate and business services.</span>
-                </div>
-              </div>
 
-              <div className="benefit">
-                <div className="benefit-icon">
-                  <User />
-                </div>
+                <form
+                    ref={formRef}
+                    id="inquiryForm"
+                    onSubmit={handleSubmit}
+                >
 
-                <div>
-                  <strong>Expert Consultation</strong>
-                  <span>Discuss your requirements with our team.</span>
-                </div>
-              </div>
+                    {/* PERSONAL INFORMATION */}
+                    <Section
+                        title="Personal Information"
+                        description="Tell us who we will be communicating with."
+                    >
 
-              <div className="benefit">
-                <div className="benefit-icon">
-                  <Calendar />
-                </div>
+                        <Field
+                            label={<>First Name <span>*</span></>}
+                            icon={User}
+                        >
+                            <input
+                                type="text"
+                                name="first_name"
+                                placeholder="Enter first name"
+                                required
+                            />
+                        </Field>
 
-                <div>
-                  <strong>Convenient Scheduling</strong>
-                  <span>Choose your preferred consultation date.</span>
-                </div>
-              </div>
+                        <Field
+                            label={<>Last Name <span>*</span></>}
+                            icon={User}
+                        >
+                            <input
+                                type="text"
+                                name="last_name"
+                                placeholder="Enter last name"
+                                required
+                            />
+                        </Field>
+
+                        <Field
+                            label={<>Email Address <span>*</span></>}
+                            icon={Mail}
+                        >
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="name@company.com"
+                                required
+                            />
+                        </Field>
+
+                        <Field
+                            label={<>Contact Number <span>*</span></>}
+                            icon={Phone}
+                        >
+                            <input
+                                type="tel"
+                                name="contact"
+                                placeholder="09XXXXXXXXX"
+                                pattern="[0-9+\-\s()]{7,20}"
+                                required
+                            />
+                        </Field>
+
+                    </Section>
+
+
+                    {/* BUSINESS INFORMATION */}
+                    <Section
+                        title="Business Information"
+                        description="Help us understand your business."
+                    >
+
+                        <Field label="Business Type" icon={Building2}>
+                            <select name="business_type" defaultValue="">
+                                <option value="">Select business type</option>
+                                {businessTypes.map((item) => (
+                                    <option key={item} value={item}>
+                                        {item}
+                                    </option>
+                                ))}
+                            </select>
+                        </Field>
+
+                        <Field label="Business Name" icon={Building2}>
+                            <input
+                                type="text"
+                                name="business_name"
+                                placeholder="Enter business name"
+                            />
+                        </Field>
+
+                        <Field label="Business Address" icon={MapPin} full>
+                            <textarea
+                                name="address"
+                                rows="2"
+                                placeholder="Enter business address"
+                            />
+                        </Field>
+
+                    </Section>
+
+
+                    {/* SERVICE AND APPOINTMENT */}
+                    <Section
+                        title="Service & Appointment"
+                        description="Choose your preferred service and schedule."
+                    >
+
+                        <Field
+                            label={<>Service <span>*</span></>}
+                            icon={Briefcase}
+                            full
+                        >
+                            <select name="service" defaultValue="" required>
+                                <option value="">Select a service</option>
+                                {services.map((item) => (
+                                    <option key={item} value={item}>
+                                        {item}
+                                    </option>
+                                ))}
+                            </select>
+                        </Field>
+
+                        <Field label="Preferred Appointment" icon={Clock}>
+                            <select name="appointment" defaultValue="">
+                                <option value="">Select appointment</option>
+                                <option value="Zoom Meeting">Zoom Meeting</option>
+                                <option value="Walk-in">Walk-in</option>
+                                <option value="Anytime">Anytime</option>
+                            </select>
+                        </Field>
+
+                        <Field label="Preferred Date" icon={Calendar}>
+                            <input
+                                type="date"
+                                name="date"
+                                min={minDate}
+                            />
+                        </Field>
+
+                    </Section>
+
+
+                    {/* MESSAGE */}
+                    <Section
+                        title="Your Message"
+                        description="Briefly describe how we can assist you."
+                    >
+
+                        <Field
+                            label={<>Message <span>*</span></>}
+                            icon={MessageSquare}
+                            full
+                        >
+                            <textarea
+                                name="message"
+                                rows="2"
+                                maxLength={500}
+                                placeholder="Tell us how we can assist you..."
+                                required
+                                value={message}
+                                onChange={(e) => {
+                                    const value = e.target.value;
+                                    setMessage(value);
+                                    setMessageLength(value.length);
+                                }}
+                            />
+                        </Field>
+
+                        <div className="character-count">
+                            {messageLength} / 500 characters
+                        </div>
+
+                    </Section>
+
+
+                    {/* SUBMIT */}
+                    <div className="form-submit">
+
+                        <div className="privacy-note">
+                            <Lock size={15} />
+                            <span>
+                                Your information will be handled confidentially.
+                            </span>
+                        </div>
+
+                        <button
+                            type="submit"
+                            className={`submit-button ${loading ? "loading" : ""}`}
+                            disabled={loading}
+                        >
+                            <span>
+                                {loading ? "Submitting..." : "Submit Inquiry"}
+                            </span>
+
+                            {loading
+                                ? <LoaderCircle className="spin" />
+                                : <ArrowRight />
+                            }
+                        </button>
+
+                    </div>
+
+                </form>
             </div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* FORM PANEL */}
 
-      <section className="form-panel">
-        <div className="form-container">
-          <div className="mobile-brand">
-            <div className="brand-logo">MG</div>
+        {/* KEEP YOUR EXISTING RESULT MODAL HERE */}
+        {result && (
+            <div className="result-modal active">
+                <div
+                    className="result-modal-backdrop"
+                    onClick={closeResult}
+                />
 
-            <div>
-              <strong>Machica</strong>
-              <span>GROUP</span>
+                <div className="result-modal-box">
+
+                    <button
+                        type="button"
+                        className="result-modal-close"
+                        onClick={closeResult}
+                        aria-label="Close"
+                    >
+                        ×
+                    </button>
+
+                    <div className={`result-icon ${result.success ? "success" : "error"}`}>
+                        {result.success ? "✓" : "×"}
+                    </div>
+
+                    <span className={`result-label ${result.success ? "success-text" : "error-text"}`}>
+                        {result.success ? "THANK YOU" : "PLEASE TRY AGAIN"}
+                    </span>
+
+                    <h2>
+                        Inquiry{" "}
+                        <span>
+                            {result.success ? "Submitted!" : "Not Submitted"}
+                        </span>
+                    </h2>
+
+                    <p>{result.message}</p>
+
+                    <button
+                        type="button"
+                        className={`result-button ${result.success ? "success-button" : "error-button"}`}
+                        onClick={closeResult}
+                    >
+                        {result.success ? "Done" : "Try Again"}
+                        <span>{result.success ? "→" : "↻"}</span>
+                    </button>
+
+                </div>
             </div>
-          </div>
+        )}
 
-          <div className="form-heading">
-            <h2>Inquire Now!</h2>
-
-            <p>
-              Please provide your information below. Fields marked with{" "}
-              <b>*</b> are required.
-            </p>
-          </div>
-
-          <form ref={formRef} id="inquiryForm" onSubmit={handleSubmit}>
-            {/* PERSONAL INFORMATION */}
-
-            <Section
-              title="Personal Information"
-              description="Tell us who we will be communicating with."
-            >
-              <Field label={<>First Name <span>*</span></>} icon={User}>
-                <input
-                  type="text"
-                  name="first_name"
-                  placeholder="Enter first name"
-                  required
-                />
-              </Field>
-
-              <Field label={<>Last Name <span>*</span></>} icon={User}>
-                <input
-                  type="text"
-                  name="last_name"
-                  placeholder="Enter last name"
-                  required
-                />
-              </Field>
-
-              <Field label={<>Email Address <span>*</span></>} icon={Mail}>
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="name@company.com"
-                  required
-                />
-              </Field>
-
-              <Field label={<>Contact Number <span>*</span></>} icon={Phone}>
-                <input
-                  type="tel"
-                  name="contact"
-                  placeholder="09XXXXXXXXX"
-                  pattern="[0-9+\-\s()]{7,20}"
-                  required
-                />
-              </Field>
-            </Section>
-
-            {/* BUSINESS INFORMATION */}
-
-            <Section
-              title="Business Information"
-              description="Help us understand your business."
-            >
-              <Field label="Business Type" icon={Building2}>
-                <select name="business_type" defaultValue="">
-                  <option value="">Select business type</option>
-
-                  {businessTypes.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-
-              <Field label="Business Name" icon={Building2}>
-                <input
-                  type="text"
-                  name="business_name"
-                  placeholder="Enter business name"
-                />
-              </Field>
-
-              <Field label="Business Address" icon={MapPin} full>
-                <textarea
-                  name="address"
-                  rows="3"
-                  placeholder="Enter business address"
-                />
-              </Field>
-            </Section>
-
-            {/* SERVICE AND APPOINTMENT */}
-
-            <Section
-              title="Service & Appointment"
-              description="Tell us what service you are interested in."
-            >
-              <Field label={<>Service <span>*</span></>} icon={Briefcase} full>
-                <select name="service" defaultValue="" required>
-                  <option value="">Select a service</option>
-
-                  {services.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-
-              <Field label="Preferred Appointment" icon={Clock}>
-                <select name="appointment" defaultValue="">
-                  <option value="">Select preferred appointment</option>
-                  <option value="Zoom Meeting">Zoom Meeting</option>
-                  <option value="Walk-in">Walk-in</option>
-                  <option value="Anytime">Anytime</option>
-                </select>
-              </Field>
-
-              <Field label="Preferred Date" icon={Calendar}>
-                <input type="date" name="date" min={minDate} />
-              </Field>
-            </Section>
-
-            {/* YOUR MESSAGE */}
-
-            <Section
-              title="Your Message"
-              description="Give us a brief description of your inquiry."
-            >
-              <Field label={<>Message <span>*</span></>} icon={MessageSquare} full>
-                <textarea
-                  name="message"
-                  rows="6"
-                  maxLength={500}
-                  placeholder="Tell us how we can assist you..."
-                  required
-                  value={message}
-                  onChange={(e) => {
-                    const value = e.target.value;
-                    setMessage(value);
-                    setMessageLength(value.length);
-                  }}
-                />
-              </Field>
-
-              <div className="character-count">{messageLength} / 500 characters</div>
-            </Section>
-
-            {/* SUBMIT BUTTON */}
-
-            <div className="form-submit">
-              <div className="privacy-note">
-                <Lock size={16} />
-                <span>Your information will be handled confidentially.</span>
-              </div>
-
-              <button
-                type="submit"
-                className={`submit-button ${loading ? "loading" : ""}`}
-                disabled={loading}
-              >
-                <span>{loading ? "Submitting..." : "Submit Inquiry"}</span>
-
-                {loading ? <LoaderCircle className="spin" /> : <ArrowRight />}
-              </button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      {/* RESULT MODAL */}
-
-      {result && (
-        <div className="result-modal active">
-          <div className="result-modal-backdrop" onClick={closeResult}></div>
-
-          <div className="result-modal-box">
-            <button
-              type="button"
-              className="result-modal-close"
-              onClick={closeResult}
-              aria-label="Close"
-            >
-              ×
-            </button>
-
-            <div className={`result-icon ${result.success ? "success" : "error"}`}>
-              {result.success ? "✓" : "×"}
-            </div>
-
-            <span
-              className={`result-label ${
-                result.success ? "success-text" : "error-text"
-              }`}
-            >
-              {result.success ? "THANK YOU" : "PLEASE TRY AGAIN"}
-            </span>
-
-            <h2>
-              Inquiry{" "}
-              <span>{result.success ? "Submitted!" : "Not Submitted"}</span>
-            </h2>
-
-            <p>{result.message}</p>
-
-            <button
-              type="button"
-              className={`result-button ${
-                result.success ? "success-button" : "error-button"
-              }`}
-              onClick={closeResult}
-            >
-              {result.success ? "Done" : "Try Again"}
-              <span>{result.success ? "→" : "↻"}</span>
-            </button>
-          </div>
-        </div>
-      )}
     </div>
-  );
+);
+
 }
