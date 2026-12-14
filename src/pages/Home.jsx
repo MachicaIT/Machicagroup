@@ -344,33 +344,15 @@ export default function Home() {
 
             <div className="affiliate-row reverse">
               <div className="affiliate-logo">
-                <img src="/Assets/images/LEA-Global.png" alt="LEA Global" />
+                <img src="/Assets/images/Praxity.png" alt="Praxity" />
               </div>
               <div className="affiliate-text">
                 <p>
-                  Since 2009, Machica Group has been a proud member of LEA
-                  Global, one of the largest international associations in the
-                  world with more than 220 firms focusing on accounting,
-                  financial and business advisory services. LEA Global firms
-                  operate in more than 110 countries, giving clients access to
-                  worldwide knowledge, skills, and experience while maintaining
-                  the highest standards of professional service.
-                </p>
-              </div>
-            </div>
-
-            <div className="affiliate-row reverse">
-              <div className="affiliate-logo">
-                <img src="/Assets/images/Dezan-Shira.png" alt="Dezan Shira" />
-              </div>
-              <div className="affiliate-text">
-                <p>
-                  Machica Firm, Inc., through MG Consulting, is part of the
-                  Dezan Shira Asian Alliance. The alliance has a strong presence
-                  across Hong Kong, China, Singapore, India, Vietnam, Indonesia,
-                  Thailand, Malaysia, and the Philippines, providing clients
-                  with valuable regional expertise and cross-border business
-                  support.
+                  Praxity is an international accounting alliance of independent accounting firms,
+                  bringing together like-minded professionals from across the globe. Through this
+                  affiliation, we strengthen our global connections, expand access to international
+                  expertise, and enhance our ability to support businesses with cross-border 
+                  professional requirements.
                 </p>
               </div>
 

@@ -177,25 +177,13 @@ export default function InquiryForm() {
 
   
 return (
-    <div className="inquiry-page">
-        {/* RIGHT REGISTRATION FORM */}
-        <section className="form-panel">
+    <div className="registration-page">
 
-            <div className="form-container">
+        {/* LEFT SIDE */}
+        <div className="registration-left">
 
-                <div className="form-heading">
-                    <span className="form-eyebrow">
-                        LET'S GET STARTED
-                    </span>
-
-                    <h2>Register with Us</h2>
-
-                    <p>
-                        Complete the registration form to connect with
-                        our team and explore our professional services.
-                    </p>
-                </div>
-
+            <section className="form-panel">
+                <div className="form-container">
 
                 <form
                     ref={formRef}
@@ -450,7 +438,21 @@ return (
 
                 </div>
             </div>
-        )}
+            )}
+
+        </div>
+
+        {/* RIGHT SIDE - IMAGE */}
+        
+<aside className="registration-visual">
+    <img
+        src="/src/hero/office.png"
+        alt="Machica Group Office"
+        className="registration-image"
+    />
+</aside>
+
+
 
     </div>
 );
