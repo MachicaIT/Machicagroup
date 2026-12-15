@@ -46,9 +46,6 @@ function ComprehensiveTaxSolutions() {
                                 Simplify Your Taxes, Maximize Your Savings
                             </h2>
 
-                            <p>
-                                Preferred tax solutions tailored for local and global compliance.
-                            </p>
                         </div>
 
                     </div>

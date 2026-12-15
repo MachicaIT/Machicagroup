@@ -362,8 +362,8 @@ export default function Career() {
                         </span>
 
                         <h2>
-                            More than a job.
-                            <span>A place to grow.</span>
+                            More than a job. 
+                            <span> A place to grow.</span>
                         </h2>
 
                     </div>

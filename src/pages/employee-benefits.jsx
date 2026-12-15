@@ -26,10 +26,6 @@ function EmployeeBenefits() {
             <div>
               <h2>Optimizing Employee Benefits</h2>
 
-              <p>
-                Comprehensive solutions for managing employee benefits and
-                actuarial needs with precision and care.
-              </p>
             </div>
           </div>
         </div>

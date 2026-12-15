@@ -25,11 +25,6 @@ function TransferPricing() {
 
             <div>
               <h2>Expert Transfer Pricing and Valuation Solutions</h2>
-
-              <p>
-                Navigating complex transfer pricing regulations and providing
-                precise valuations to support your business goals.
-              </p>
             </div>
           </div>
         </div>

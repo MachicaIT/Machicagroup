@@ -28,10 +28,6 @@ function Corporateformation() {
                 Establish or Structure Your Business Entity with Confidence
               </h2>
 
-              <p>
-                From company registration to strategic structuring, we guide
-                you through every step.
-              </p>
             </div>
           </div>
         </div>

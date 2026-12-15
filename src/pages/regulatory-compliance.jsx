@@ -28,11 +28,6 @@ function Regulatorycompliance() {
                             <h2>
                                 Supporting your success through clear regulatory guidance.
                             </h2>
-
-                            <p>
-                                Comprehensive solutions to ensure compliance
-                                and provide robust support for your business operations.
-                            </p>
                         </div>
                     </div>
                 </div>

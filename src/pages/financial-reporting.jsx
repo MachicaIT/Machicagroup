@@ -28,11 +28,6 @@ function FinancialReporting() {
                             <h2>
                                 Empower Your Business with Clear Financial Insights
                             </h2>
-
-                            <p>
-                                Accurate reporting, strategic budgeting, and
-                                in-depth analysis to fuel your business growth.
-                            </p>
                         </div>
                     </div>
                 </div>
