@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 // Components
 import Header from "./components/Header";
 import Footer from "./components/footer";
+import InquiryForm from "./components/InquiryForm";
 
 // Pages
 import Home from "./pages/Home";
@@ -19,7 +20,7 @@ import Leader from "./pages/leader";
 import Regulatorycompliance from "./pages/regulatory-compliance";
 import Service from "./pages/services";
 import Transferpricing from "./pages/transfer-pricing";
-import InquiryForm from "./components/InquiryForm";
+import Search from "./pages/search";
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
 
       <main>
         <Routes>
+          <Route path="/search" element={<Search />} />
           <Route path="/" element={<Home />} />
           <Route path="/About-Us" element={<AboutUs />} />
           <Route path="/Career" element={<Careers />} />
@@ -40,9 +42,9 @@ function App() {
           />
 
           <Route
-                    path="/Comprehensive-Tax-Solutions"
-                    element={<ComprehensiveTaxSolutions />}
-                />
+            path="/Comprehensive-Tax-Solutions"
+            element={<ComprehensiveTaxSolutions />}
+          />
 
           <Route path="/employee-benefits" element={<EmployeeBenefits />} />
           <Route path="/financial-reporting" element={<FinancialReporting />} />
@@ -57,10 +59,11 @@ function App() {
           <Route path="/transfer-pricing" element={<Transferpricing />} />
 
           <Route
-                    path="/inquiry-form"
-                    element={<InquiryForm />}
-                />
+            path="/inquiry-form"
+            element={<InquiryForm />}
+          />
 
+          {/* 404 Page */}
           <Route
             path="*"
             element={<h2>404 - Page Not Found</h2>}

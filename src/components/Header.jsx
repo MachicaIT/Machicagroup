@@ -1,94 +1,128 @@
 
 import React, { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 function Header() {
     const location = useLocation();
+    const navigate = useNavigate();
 
     const [menuOpen, setMenuOpen] = useState(false);
     const [activeDropdown, setActiveDropdown] = useState(null);
     const [scrolled, setScrolled] = useState(false);
     const [loaderVisible, setLoaderVisible] = useState(true);
+    const [searchTerm, setSearchTerm] = useState("");
+
+    // SEARCH FUNCTION
+    const handleSearch = (e) => {
+        e.preventDefault();
+
+        const query = searchTerm.trim();
+
+        if (!query) return;
+
+        navigate(`/search?q=${encodeURIComponent(query)}`);
+        setSearchTerm("");
+        closeMenu();
+    };
 
     // PAGE LOADER
-useEffect(() => {
-    setLoaderVisible(true);
+    useEffect(() => {
+        setLoaderVisible(true);
 
-    const timer = setTimeout(() => {
-        setLoaderVisible(false);
-    }, 1500);
+        const timer = setTimeout(() => {
+            setLoaderVisible(false);
+        }, 1500);
 
-    return () => clearTimeout(timer);
-}, [location.pathname]);
+        return () => clearTimeout(timer);
+    }, [location.pathname]);
 
+    // HEADER SCROLL EFFECT
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 20);
+        };
+
+        window.addEventListener("scroll", handleScroll);
+        handleScroll();
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
+    }, []);
+
+    // RUBIK'S CUBE LOADER
     const cubeFaces = [
-    {
-        name: "front",
-        colors: [
-            "blue", "red", "white",
-            "yellow", "green", "blue",
-            "red", "white", "yellow"
-        ]
-    },
-    {
-        name: "back",
-        colors: [
-            "green", "yellow", "red",
-            "blue", "white", "green",
-            "yellow", "red", "blue"
-        ]
-    },
-    {
-        name: "right",
-        colors: [
-            "yellow", "green", "white",
-            "red", "blue", "yellow",
-            "green", "white", "red"
-        ]
-    },
-    {
-        name: "left",
-        colors: [
-            "red", "blue", "green",
-            "white", "yellow", "red",
-            "blue", "green", "white"
-        ]
-    },
-    {
-        name: "top",
-        colors: [
-            "yellow", "green", "yellow",
-            "green", "yellow", "green",
-            "yellow", "green", "yellow"
-        ]
-    },
-    {
-        name: "bottom",
-        colors: [
-            "white", "red", "blue",
-            "green", "yellow", "white",
-            "red", "blue", "green"
-        ]
-    }
-];
+        {
+            name: "front",
+            colors: [
+                "blue", "red", "white",
+                "yellow", "green", "blue",
+                "red", "white", "yellow"
+            ]
+        },
+        {
+            name: "back",
+            colors: [
+                "green", "yellow", "red",
+                "blue", "white", "green",
+                "yellow", "red", "blue"
+            ]
+        },
+        {
+            name: "right",
+            colors: [
+                "yellow", "green", "white",
+                "red", "blue", "yellow",
+                "green", "white", "red"
+            ]
+        },
+        {
+            name: "left",
+            colors: [
+                "red", "blue", "green",
+                "white", "yellow", "red",
+                "blue", "green", "white"
+            ]
+        },
+        {
+            name: "top",
+            colors: [
+                "yellow", "green", "yellow",
+                "green", "yellow", "green",
+                "yellow", "green", "yellow"
+            ]
+        },
+        {
+            name: "bottom",
+            colors: [
+                "white", "red", "blue",
+                "green", "yellow", "white",
+                "red", "blue", "green"
+            ]
+        }
+    ];
 
-const renderCubeFace = (face) => (
-    <div className={`cube-face face-${face.name}`} key={face.name}>
-        {face.colors.map((color, index) => (
-            <span
-                key={index}
-                className={`cube-tile tile-${color}`}
-            />
-        ))}
-    </div>
-);
+    const renderCubeFace = (face) => (
+        <div
+            className={`cube-face face-${face.name}`}
+            key={face.name}
+        >
+            {face.colors.map((color, index) => (
+                <span
+                    key={index}
+                    className={`cube-tile tile-${color}`}
+                />
+            ))}
+        </div>
+    );
+
     // CLOSE MENU WHEN ROUTE CHANGES
     useEffect(() => {
         setMenuOpen(false);
         setActiveDropdown(null);
     }, [location.pathname]);
 
-    // PREVENT BACKGROUND SCROLL WHEN MENU IS OPEN
+    // LOCK BODY SCROLL WHEN MOBILE MENU IS OPEN
     useEffect(() => {
         document.body.style.overflow = menuOpen ? "hidden" : "";
 
@@ -113,6 +147,7 @@ const renderCubeFace = (face) => (
         };
     }, []);
 
+    // MOBILE MENU FUNCTIONS
     const toggleMenu = () => {
         setMenuOpen((prev) => !prev);
         setActiveDropdown(null);
@@ -132,38 +167,30 @@ const renderCubeFace = (face) => (
     return (
         <>
             {/* SITE LOADER */}
-{loaderVisible && (
-    <div id="site-loader">
+            {loaderVisible && (
+                <div id="site-loader">
+                    <div className="loader-content">
 
-        <div className="loader-content">
+                        <div className="cube-loader-stage">
+                            <div className="rubik-loader">
+                                {cubeFaces.map(renderCubeFace)}
+                            </div>
+                        </div>
 
-            {/* SMALL RUBIK'S CUBE */}
-            <div className="cube-loader-stage">
-                <div className="rubik-loader">
-                    {cubeFaces.map(renderCubeFace)}
+                        <h2 className="loader-text">
+                            Loading...
+                        </h2>
+
+                        <div className="loader-logo">
+                            <img
+                                src="/Assets/images/logo/MACHICA-GROUP_LOGO.png"
+                                alt="Machica Group"
+                            />
+                        </div>
+
+                    </div>
                 </div>
-            </div>
-
-            {/* LOADING TEXT */}
-            <h2 className="loader-text">
-                Loading...
-            </h2>
-
-            {/* COMPANY LOGO */}
-            <div className="loader-logo">
-                <img
-                    src="/Assets/images/logo/MACHICA-GROUP_LOGO.png"
-                    alt="Machica Group"
-                />
-            </div>
-
-        </div>
-
-    </div>
-)}
-
-
-
+            )}
 
             {/* HEADER */}
             <header className={`header ${scrolled ? "header-scrolled" : ""}`}>
@@ -176,25 +203,31 @@ const renderCubeFace = (face) => (
                             <span className="utility-intro">
                                 Our service, your solution
                             </span>
-
                         </div>
 
+                        {/* SEARCH BAR */}
                         <div className="utility-right">
                             <form
                                 className="header-search"
-                                onSubmit={(e) => e.preventDefault()}
+                                onSubmit={handleSearch}
                             >
                                 <input
-                                    type="text"
+                                    type="search"
                                     placeholder="Search"
                                     aria-label="Search website"
+                                    value={searchTerm}
+                                    onChange={(e) =>
+                                        setSearchTerm(e.target.value)
+                                    }
                                 />
 
-                                <button type="submit" aria-label="Search">
+                                <button
+                                    type="submit"
+                                    aria-label="Search"
+                                >
                                     <i className="fa-solid fa-magnifying-glass"></i>
                                 </button>
                             </form>
-
                         </div>
 
                     </div>
@@ -202,33 +235,36 @@ const renderCubeFace = (face) => (
 
                 {/* MAIN NAVIGATION */}
                 <nav className="nav-container" id="navbar">
-
                     <div className="nav-inner">
 
-                        {/* MOBILE MENU BUTTON */}
-                        <button
-                            className="menu-btn"
-                            onClick={toggleMenu}
-                            type="button"
-                            aria-label={menuOpen ? "Close menu" : "Open menu"}
-                            aria-expanded={menuOpen}
-                        >
-                            <i className={`fas ${menuOpen ? "fa-times" : "fa-bars"}`}></i>
-                        </button>
+    {/* Hamburger Button */}
+    <button className="menu-btn" onClick={toggleMenu}>
+        <i className="fa-solid fa-bars"></i>
+    </button>
 
-                        {/* LOGO */}
-                        <Link
-                            to="/"
-                            className="nav-logo"
-                            onClick={closeMenu}
-                        >
-                            <img
-                                src="/Assets/images/logo/MACHICA-GROUP_LOGO.png"
-                                alt="Machica Group"
-                            />
-                        </Link>
+    {/* Logo */}
+    <Link to="/" className="nav-logo">
+        <img
+            src="/Assets/images/logo/MACHICA-GROUP_LOGO.png"
+            alt="Machica Group"
+        />
+    </Link>
 
-                        {/* DESKTOP / MOBILE NAVIGATION */}
+    {/* MOBILE SEARCH */}
+    <form className="mobile-search" onSubmit={handleSearch}>
+        <input
+            type="search"
+            placeholder="Search..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+        />
+
+        <button type="submit" aria-label="Search">
+            <i className="fa-solid fa-magnifying-glass"></i>
+        </button>
+    </form>
+
+                        {/* NAVIGATION LINKS */}
                         <div
                             className={`mobile-menu-overlay ${menuOpen ? "show" : ""}`}
                             onClick={closeMenu}
@@ -293,7 +329,6 @@ const renderCubeFace = (face) => (
                                                 Career
                                             </Link>
                                         </li>
-
                                     </ul>
                                 </li>
 
@@ -316,38 +351,56 @@ const renderCubeFace = (face) => (
 
                                     <ul className="dropdown-menu">
                                         <li>
-                                            <Link to="/Comprehensive-Tax-Solutions" onClick={closeMenu}>
-                                                Comprehensive Tax Solutions (Domestic & International)
+                                            <Link
+                                                to="/Comprehensive-Tax-Solutions"
+                                                onClick={closeMenu}
+                                            >
+                                                Comprehensive Tax Solutions (Domestic &amp; International)
                                             </Link>
                                         </li>
 
                                         <li>
-                                            <Link to="/corporate-formation" onClick={closeMenu}>
+                                            <Link
+                                                to="/corporate-formation"
+                                                onClick={closeMenu}
+                                            >
                                                 Corporate Formation and Structuring
                                             </Link>
                                         </li>
 
                                         <li>
-                                            <Link to="/employee-benefits" onClick={closeMenu}>
-                                                Employee Benefits & Actuarial Consulting
+                                            <Link
+                                                to="/employee-benefits"
+                                                onClick={closeMenu}
+                                            >
+                                                Employee Benefits &amp; Actuarial Consulting
                                             </Link>
                                         </li>
 
                                         <li>
-                                            <Link to="/financial-reporting" onClick={closeMenu}>
-                                                Financial Reporting, Budgeting & Analysis
+                                            <Link
+                                                to="/financial-reporting"
+                                                onClick={closeMenu}
+                                            >
+                                                Financial Reporting, Budgeting &amp; Analysis
                                             </Link>
                                         </li>
 
                                         <li>
-                                            <Link to="/regulatory-compliance" onClick={closeMenu}>
-                                                Regulatory Compliance & Business Support
+                                            <Link
+                                                to="/regulatory-compliance"
+                                                onClick={closeMenu}
+                                            >
+                                                Regulatory Compliance &amp; Business Support
                                             </Link>
                                         </li>
 
                                         <li>
-                                            <Link to="/transfer-pricing" onClick={closeMenu}>
-                                                Transfer Pricing & Valuation Advisory
+                                            <Link
+                                                to="/transfer-pricing"
+                                                onClick={closeMenu}
+                                            >
+                                                Transfer Pricing &amp; Valuation Advisory
                                             </Link>
                                         </li>
                                     </ul>
@@ -381,37 +434,7 @@ const renderCubeFace = (face) => (
                                     </Link>
                                 </li>
 
-                                {/* SOCIAL MEDIA */}
-                                <li className="drawer-socials">
-                                    <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
-                                        <i className="fab fa-facebook-f"></i>
-                                    </a>
-
-                                    <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                                        <i className="fab fa-linkedin-in"></i>
-                                    </a>
-
-                                    <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube">
-                                        <i className="fab fa-youtube"></i>
-                                    </a>
-                                </li>
-
                             </ul>
-                        </div>
-
-                        {/* DESKTOP SOCIAL MEDIA */}
-                        <div className="desktop-socials">
-                            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
-                                <i className="fab fa-facebook-f"></i>
-                            </a>
-
-                            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                                <i className="fab fa-linkedin-in"></i>
-                            </a>
-
-                            <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube">
-                                <i className="fab fa-youtube"></i>
-                            </a>
                         </div>
 
                     </div>
