@@ -132,20 +132,34 @@ function Header() {
     }, [menuOpen]);
 
     // CLOSE MENU WITH ESCAPE KEY
-    useEffect(() => {
-        const handleEscape = (event) => {
-            if (event.key === "Escape") {
-                setMenuOpen(false);
-                setActiveDropdown(null);
-            }
-        };
+    // CLOSE MENU WHEN ESCAPE KEY IS PRESSED
+useEffect(() => {
+    const handleEscape = (event) => {
+        if (event.key === "Escape") {
+            setMenuOpen(false);
+            setActiveDropdown(null);
+        }
+    };
 
-        window.addEventListener("keydown", handleEscape);
+    window.addEventListener("keydown", handleEscape);
 
-        return () => {
-            window.removeEventListener("keydown", handleEscape);
-        };
-    }, []);
+    return () => {
+        window.removeEventListener("keydown", handleEscape);
+    };
+}, []);
+
+
+// SCROLL TO TOP WHEN LOADING FINISHES
+useEffect(() => {
+    if (!loaderVisible) {
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: "instant"
+        });
+    }
+}, [loaderVisible]);
+
 
     // MOBILE MENU FUNCTIONS
     const toggleMenu = () => {
