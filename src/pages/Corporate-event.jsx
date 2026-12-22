@@ -61,8 +61,8 @@ function Corporateevent() {
           <article className="featured">
             <div className="featured-image">
               <img
-                src="/images/corporate event/MTC/1.jpg"
-                alt="PMI Tower"
+                src="/images/corporate event/2026/2026.png"
+                alt="Christmas Party 2026"
               />
 
               <div className="featured-badge">Featured Event</div>
@@ -70,25 +70,27 @@ function Corporateevent() {
 
             <div className="featured-content">
               <h3>
-                Machica Group
-                Marks a New Chapter
+                Together in Celebration: Christmas Party 2026
               </h3>
 
               <p className="lead">
-                A new beginning in a larger, modern workplace designed for
-                collaboration and continued growth.
+                A Celebration of Unity, Appreciation, and Shared Achievements
               </p>
 
               <p className="description">
-                On January 28, 2026, Machica Group officially moved to a
-                larger office at the 11th Floor of PMI Tower, located at
-                the corner of P. Ocampo Sr. and Onyx Streets in La Paz,
-                Makati City.
-
-                The relocation marks an important milestone in the
-                company's continued growth, reflecting its expanding team,
-                increasing client base, and commitment to delivering
-                enhanced professional services.
+                The company celebrated its Annual Christmas Party on
+                December 11, 2026, at Rumah 88 in 
+                Tacloban City, gathering employees for a memorable 
+                year-end celebration centered on gratitude, camaraderie, 
+                and shared accomplishments. The occasion provided an 
+                opportunity to recognize the employees' hard work and 
+                dedication, foster stronger professional relationships, 
+                and celebrate the collective efforts that contributed to 
+                the organization's achievements throughout the year. The 
+                celebration featured employee recognition, gift exchanges, 
+                and engaging activities, creating an atmosphere of joy 
+                and togetherness while reinforcing the company's commitment 
+                to employee appreciation, teamwork, and a positive workplace culture.
               </p>
 
               <button
@@ -103,6 +105,51 @@ function Corporateevent() {
 
           {/* EVENT CARDS */}
           <div className="event-grid">
+
+            <article className="event-card">
+              <div className="card-image">
+                <img
+                  src="/images/corporate event/MTC/1.jpg"
+                alt="PMI Tower"
+                />
+
+                <span className="card-tag">
+                  Machica Group Marks a New Chapter
+                </span>
+              </div>
+
+              <div className="card-content">
+                <div className="card-date">December 16, 2025</div>
+
+                <h3>
+                  A new beginning in a larger, modern workplace designed for
+                collaboration and continued growth.
+                </h3>
+
+                <p>
+                  On January 28, 2026, Machica Group officially moved to a
+                larger office at the 11th Floor of PMI Tower, located at
+                the corner of P. Ocampo Sr. and Onyx Streets in La Paz,
+                Makati City.
+                <br />
+                The relocation marks an important milestone in the
+                company's continued growth, reflecting its expanding team,
+                increasing client base, and commitment to delivering
+                enhanced professional services.
+                </p>
+
+                <button
+                  className="card-button"
+                  onClick={() =>
+                    openGallery("/images/corporate event/MTC/2.png")
+                  }
+                >
+                  View Photo
+                  <i className="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </article>
+
             <article className="event-card">
               <div className="card-image">
                 <img
@@ -467,31 +514,30 @@ function Corporateevent() {
 
             <div className="modal-image">
               <img
-                src="/images/corporate event/MTC/2.png"
+                src="/images/corporate event/2026/2.png"
                 alt="Machica Group New Office"
               />
             </div>
 
             <div className="modal-body">
               <h2>
-                Machica Group Marks
-                a New Chapter
+                Together in Celebration: Christmas Party 2026
               </h2>
 
               <p>
-                On January 28, 2026, Machica Group officially moved to a
-                larger office at the 11th Floor of PMI Tower, located at
-                the corner of P. Ocampo Sr. and Onyx Streets in La Paz,
-                Makati City.
-
-                The relocation marks an important milestone in the
-                company's continued growth, reflecting its expanding team,
-                increasing client base, and commitment to delivering
-                enhanced professional services.
-
-                The new office provides a more spacious and modern
-                workplace designed to support collaboration, operational
-                efficiency, and an improved client experience.
+                The company celebrated its Annual Christmas Party on
+                December 11, 2026, at Rumah 88 in 
+                Tacloban City, gathering employees for a memorable 
+                year-end celebration centered on gratitude, camaraderie, 
+                and shared accomplishments. The occasion provided an 
+                opportunity to recognize the employees' hard work and 
+                dedication, foster stronger professional relationships, 
+                and celebrate the collective efforts that contributed to 
+                the organization's achievements throughout the year. The 
+                celebration featured employee recognition, gift exchanges, 
+                and engaging activities, creating an atmosphere of joy 
+                and togetherness while reinforcing the company's commitment 
+                to employee appreciation, teamwork, and a positive workplace culture.
               </p>
             </div>
           </div>
