@@ -132,7 +132,6 @@ function Header() {
     }, [menuOpen]);
 
     // CLOSE MENU WITH ESCAPE KEY
-    // CLOSE MENU WHEN ESCAPE KEY IS PRESSED
 useEffect(() => {
     const handleEscape = (event) => {
         if (event.key === "Escape") {

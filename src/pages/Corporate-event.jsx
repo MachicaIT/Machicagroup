@@ -514,8 +514,8 @@ function Corporateevent() {
 
             <div className="modal-image">
               <img
-                src="/images/corporate event/2026/2.png"
-                alt="Machica Group New Office"
+                src="/images/corporate event/2026/2026.png"
+                alt="A new chapter"
               />
             </div>
 

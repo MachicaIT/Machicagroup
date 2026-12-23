@@ -3225,18 +3225,21 @@ img {
 ======================================== */
 
 .footer-publications {
+    width: 100%;
     display: flex;
+    justify-content: center;
+    align-items: stretch;
     gap: 15px;
-    margin-bottom: 30px;
+    margin: 15px auto 30px;
     flex-wrap: wrap;
-    align-items: middle;
+    box-sizing: border-box;
 }
 
 .publication-card {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: left;
     gap: 10px;
 
     width: 125px;
@@ -3283,7 +3286,10 @@ img {
 ======================================== */
 
 .footer-socials {
+    width: 100%;
     display: flex;
+    justify-content: flex-start;
+    align-items: center;
     gap: 12px;
     flex-wrap: wrap;
 }
@@ -3591,6 +3597,45 @@ img {
 
 }
 
+@media (max-width: 768px) {
+
+    .footer-brand {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-logo-link {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .footer-description {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-publications {
+        justify-content: center;
+        align-items: stretch;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .publication-card {
+        flex: 0 0 125px;
+    }
+
+    .footer-socials {
+        justify-content: center;
+    }
+}
+
 /* ========================================
    SMALL MOBILE (380px)
 ======================================== */
@@ -3620,6 +3665,44 @@ img {
 
 }
 
+@media (max-width: 768px) {
+
+    .footer-brand {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-logo-link {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .footer-description {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-publications {
+        justify-content: center;
+        align-items: stretch;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .publication-card {
+        flex: 0 0 125px;
+    }
+
+    .footer-socials {
+        justify-content: center;
+    }
+}
 
 /* -------------------------
    GLOBAL / SHARED
